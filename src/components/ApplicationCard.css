@@ -1,0 +1,9 @@
+.ApplicationCard{
+    border: 2px solid grey;
+    border-radius: 5px;
+    width: 150px;
+    height: 100px;
+    padding:5px;
+    margin:5px;
+    
+}
