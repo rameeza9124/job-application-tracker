@@ -1,168 +1,192 @@
+
 import { useState } from 'react';
-import{v4 as uuidv4} from 'uuid';
-import './ApplicationForm.css'
-export default function ApplicationForm({setShowForm, onAddApplication}){
-    // const[id,setId]= useState("");
-    const[company, setCompany]=useState("");
-    const[position, setPosition]=useState("");
-    const[workmode, setWorkmode]= useState([]);
-    const[status, setStatus]= useState("Applied");
-    const[location, setLocation]= useState("Bengaluru");
-    const[payment, setPayment]= useState(1000000);
-    const[description, setDescription]= useState("");
+import { v4 as uuidv4 } from 'uuid';
+import './ApplicationForm.css';
 
-    // const [applications, setApplications] = useState([{}]);
+export default function ApplicationForm({ setShowForm, onAddApplication }) {
 
+    const [company, setCompany] = useState("");
+    const [position, setPosition] = useState("");
+    const [workmode, setWorkmode] = useState([]);
+    const [status, setStatus] = useState("Applied");
+    const [date, setDate] = useState("");
+    const [location, setLocation] = useState("Bengaluru");
+    const [payment, setPayment] = useState(1000000);
+    const [description, setDescription] = useState("");
 
-//     function handleAddApplication({newApplication}) {
-//     setApplications(prevApplications => {return[{
-//         ...prevApplications,
-//         newApplication
-//     }]});
-//     console.log(applications);
-// }
-
-    function resetform(){
+    function resetform() {
         setCompany("");
         setPosition("");
         setWorkmode([]);
         setStatus("Applied");
+        setDate("");
         setLocation("Bengaluru");
-        setPayment(100000);
+        setPayment(1000000);
         setDescription("");
     }
-    // function handleApplication(newApplication){
-    //         const application ={
-    //         company: company,
-    //         position: position,
-    //         workmode: ([]),
-    //         location: location,
-    //         payment: payment,
-    //         status: status,
-    //         description: description,
-    //     }
 
-    // }
-
-    function handleFormSubmit(event){
+    function handleFormSubmit(event) {
         event.preventDefault();
 
-        const newApplication ={
+        const newApplication = {
             id: uuidv4(),
-            company: company,
-            position: position,
-            workmode: workmode,
-            location: location,
-            payment: payment,
-            status: status,
-            description: description,
-        }
-        console.log("Submitting:", newApplication);
-        onAddApplication(newApplication);
-        // console.log(application);
+            company,
+            position,
+            workmode,
+            location,
+            payment,
+            status,
+            date,
+            description,
+        };
 
-        // handleAddApplication({newApplication});
+        onAddApplication(newApplication);
         resetform();
         setShowForm(false);
     }
 
-    function handleCompanyChange(event){
-        setCompany(event.target.value);
-    }
+    function handleWorkmodeChange(e) {
+        const { value, checked } = e.target;
 
-    function handlePositionChange(event){
-        setPosition(event.target.value);
-    }
-
-    function handleLocationChange(e){
-        setLocation(e.target.value);
-    }
-
-    function handlePaymentChange(e){
-        setPayment(Number(e.target.value));
-    }
-    
-    function handleWorkmodeChange(e){
-        const{value, checked} = e.target;
-
-        if(checked){
-            setWorkmode(prevState=>[...prevState,value]);
-        }
-        else{
-            setWorkmode(prev=> prev.filter(items=>items!==value));
+        if (checked) {
+            setWorkmode(prev => [...prev, value]);
+        } else {
+            setWorkmode(prev => prev.filter(item => item !== value));
         }
     }
 
-    function handleDescriptionChange(e){
-        setDescription(e.target.value);
-    }
+    const workModes = ["Remote", "Hybrid", "Inperson", "Unknown"];
+    const statuses = ["Applied", "OA", "Interview", "Offered", "Rejected"];
 
-    function handleStatus(e){
-        // const{value, checked} = e.target;
-        // if(checked){
-            setStatus(e.target.value);
-        // }
-    }
+    return (
+        <div className="modal-overlay">
+            <div className="modal-content">
 
-    
-    return(
-    <div className="modal-overlay">
-        <div className="modal-content">
-            <h3>Add new application</h3>
-            <p>fill the form with application info</p>
-            <form onSubmit={handleFormSubmit}>
+                <h3 className="form-title">Add New Application</h3>
+                <p className="form-subtitle">
+                    Fill in the details of your job application.
+                </p>
 
-                    <div>
-                        Company 
-                        <input type="text" label="Company" className='input' value={company} onChange={handleCompanyChange} />
+                <form onSubmit={handleFormSubmit}>
+
+                    <div className="form-group">
+                        <label>Company</label>
+                        <input
+                            type="text"
+                            className="input"
+                            value={company}
+                            onChange={e => setCompany(e.target.value)}
+                            placeholder="Enter company name"
+                            required
+                        />
                     </div>
-                    <div>
-                        Position 
-                        <input type="text" label="position" className='input' value={position} onChange = {handlePositionChange}/>
+
+                    <div className="form-group">
+                        <label>Position</label>
+                        <input
+                            type="text"
+                            className="input"
+                            value={position}
+                            onChange={e => setPosition(e.target.value)}
+                            placeholder="Enter job position"
+                            required
+                        />
                     </div>
-                    <div>
-                        Workmode
-                        <section className="section">
-                            <input type="checkbox"  name="workmode" value="Remote" checked= {workmode.includes("Remote")} onChange={handleWorkmodeChange}/>Remote <br />
-                            <input type="checkbox" name="workmode" value="Hybrid" checked= {workmode.includes("Hybrid")} onChange={handleWorkmodeChange}/>Hybrid <br />
-                            <input type="checkbox" name="workmode" value="Inperson" checked= {workmode.includes("Inperson")} onChange={handleWorkmodeChange}/>Inperson <br />
-                            <input type="checkbox" name="workmode" value="Unknown" checked= {workmode.includes("Unknown")} onChange={handleWorkmodeChange}/>Unknown <br />
-                        </section>
+
+                    <div className="form-group">
+                        <label>Work Mode</label>
+
+                        <div className="section">
+                            {workModes.map(mode => (
+                                <label key={mode} className="option-label">
+                                    <input
+                                        type="checkbox"
+                                        name="workmode"
+                                        value={mode}
+                                        checked={workmode.includes(mode)}
+                                        onChange={handleWorkmodeChange}
+                                    />
+                                    {mode}
+                                </label>
+                            ))}
+                        </div>
                     </div>
-                    <div>
-                        Location 
-                        <input type="text" label="Location" className='input' value={location} onChange={handleLocationChange}/>
+
+                    <div className="form-group">
+                        <label>Location</label>
+                        <input
+                            type="text"
+                            className="input"
+                            value={location}
+                            onChange={e => setLocation(e.target.value)}
+                            placeholder="Enter location"
+                        />
                     </div>
-                    <div>
-                        Payment
-                        <input type="number" label="Payment" className='input' value={payment} onChange={handlePaymentChange}/>
+
+                    <div className="form-group">
+                        <label>Payment (Annual)</label>
+                        <input
+                            type="number"
+                            className="input"
+                            value={payment}
+                            onChange={e => setPayment(Number(e.target.value))}
+                        />
                     </div>
-                    <div>
-                        Status
-                        <section className='section'>
-                            <input type="radio" name="status" value="Applied" checked={status==="Applied"} onChange ={handleStatus}/>Applied <br />
-                            <input type="radio" name="status" value="OA" checked={status==="OA"} onChange ={handleStatus} />OA <br />
-                            <input type="radio" name="status" value="Interview" checked={status==="Interview"} onChange ={handleStatus}/>Interview <br />
-                            <input type="radio" name="status" value="Offered" checked={status==="Offered"} onChange ={handleStatus}/>Offered <br />
-                            <input type="radio" name="status" value="Rejected" checked={status==="Rejected"} onChange ={handleStatus}/>Rejected <br />
-                        </section>
+
+                    <div className="form-group">
+                        <label>Application Status</label>
+
+                        <div className="section">
+                            {statuses.map(item => (
+                                <label key={item} className="option-label">
+                                    <input
+                                        type="radio"
+                                        name="status"
+                                        value={item}
+                                        checked={status === item}
+                                        onChange={e => setStatus(e.target.value)}
+                                    />
+                                    {item}
+                                </label>
+                            ))}
+                        </div>
                     </div>
-                    <div>
-                        Description
-                        <textarea name="Description" id="Description" className='input' value={description} onChange={handleDescriptionChange}></textarea>
+                    
+                    <div className="form-group">
+                        <label>Application Date</label>
+                        <input
+                            type="Date"
+                            className="input"
+                            value={date}
+                            onChange={e => setDate(e.target.value)}
+                        />
+                    </div>
+
+                    
+
+                    <div className="form-group">
+                        <label>Description</label>
+                        <textarea
+                            className="input"
+                            value={description}
+                            onChange={e => setDescription(e.target.value)}
+                            placeholder="Add notes about this application..."
+                        />
                     </div>
 
                     <footer className="footer">
-                    <div>
-                        <button type= "submit" >Submit</button>
-                    </div>
+                        <button type="button" className="cancel-btn"
+                            onClick={() => setShowForm(false)}>
+                            Cancel
+                        </button>
 
-                    <div>
-                        <button type = "button" onClick={()=>{setShowForm(false)}}>Cancel</button>
-                    </div>
-                    </footer>                  
-            </form>
+                        <button type="submit" className="submit-btn">
+                            Submit Application
+                        </button>
+                    </footer>
+
+                </form>
+            </div>
         </div>
-    </div>
-    )
+    );
 }

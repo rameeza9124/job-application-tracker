@@ -1,6 +1,10 @@
+
 import './Navbar.css';
-export default function Navbar(){
-    return(
-        <h1 className='Navbar'>JobTracker</h1>
-    )
+
+export default function Navbar() {
+    return (
+        <nav className="Navbar">
+                <h1>JobTracker</h1>
+        </nav>
+    );
 }

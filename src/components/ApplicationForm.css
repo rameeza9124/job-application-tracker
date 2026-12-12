@@ -1,50 +1,113 @@
+
 .modal-overlay {
     position: fixed;
-    top: 0;
-    left: 0;
+    inset: 0;
     width: 100%;
     height: 100%;
-
-    background: rgba(0, 0, 0, 0.5);
+    background: rgba(15, 23, 42, 0.55);
 
     display: flex;
     justify-content: center;
     align-items: center;
+
+    z-index: 1000;
+    padding: 20px;
+    box-sizing: border-box;
 }
 
 .modal-content {
-    background: white;
-    padding: 25px;
-    border-radius: 10px;
-    width: 400px;
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 14px;
+    width: 100%;
+    max-width: 550px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-sizing: border-box;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
 }
-.section{
-    align-items: center;
+
+.form-title {
+    margin: 0 0 8px;
+    color: #1e293b;
+    font-size: 22px;
+}
+
+.form-subtitle {
+    margin: 0 0 25px;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.form-group {
     display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: 12px;
-
-    align-items: center;
-    align-content: center;
-}
-
-div{
-    margin: 10px;
-}
-
-.input{
-    margin-left: 10px;
-}
-.footer{
-    display: flex;
-    flex-wrap: wrap;
     flex-direction: column;
-    align-items: center;
+    gap: 8px;
+    margin-bottom: 18px;
 }
-/* .buttonstyling{
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.input {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    box-sizing: border-box;
+    font-size: 14px;
+    outline: none;
+}
+
+.input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+textarea.input {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.section {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin: 0;
+}
+
+.section label {
     display: flex;
     align-items: center;
-    flex-direction: row;
-    justify-content:space-around;
-} */
+    gap: 6px;
+    font-weight: 400;
+}
+
+.footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.submit-btn,
+.cancel-btn {
+    padding: 10px 18px;
+    border-radius: 7px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.submit-btn {
+    background: #2563eb;
+    color: white;
+}
+
+.cancel-btn {
+    background: #e2e8f0;
+    color: #334155;
+}
