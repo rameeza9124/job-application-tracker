@@ -6,12 +6,16 @@ import ApplicationTable from "./ApplicationTable";
 export default function Dashboard(){
     const[showForm, setShowForm] = useState(false);
     const [applications, setApplications] = useState([]);
-    const [search, setSearch] = useState([]);
+    const [search, setSearch] = useState("");
 
     const totalapplications = applications.length;
     const interviews = applications.filter(application=>(application.status ==="Interview"));
     const totaloffers = applications.filter(applications=>(applications.status==="Offered"));
-    const rejected = applications.filter(applications=>(applications.status==="Rejected"));
+    const rejected = applications.filter(applications => (applications.status === "Rejected"));
+
+    function handlesearchApplication(e) {
+        setSearch(e.target.value);
+    }
 
 
 function handleDeleteIndividual(id){
@@ -34,7 +38,8 @@ function handleAddApplication(newApplication) {
             <h2>Welcome to JobTracker</h2>
             <p>Track and manage your job applications.</p>
         </div>
-        <input type = "search" className="search" placeholder="Search for job, title, keywords"/>
+        <input type = "search" className="search" placeholder="Search for job, title, keywords" onChange={handlesearchApplication}/>
+
         <button className = "btn" onClick={()=>setShowForm(true)}>+ Add New Application</button>
         </section>
         {showForm &&<ApplicationForm setShowForm={setShowForm} onAddApplication={handleAddApplication}/> }
@@ -46,16 +51,8 @@ function handleAddApplication(newApplication) {
         <ApplicationCard cardcontent = "Offers" data ={totaloffers.length}/>
         </section>
 
-       <ApplicationTable applications={applications} handleDeleteIndividual={handleDeleteIndividual}></ApplicationTable>
+       <ApplicationTable applications={applications} search ={search} handleDeleteIndividual={handleDeleteIndividual}></ApplicationTable>
     
-
-
-        {/* {applications.map((application) => {
-        return (
-        <div key = {application.id}>
-        </div>
-    );
-})} */}
 
         </div>
     )
