@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import { v4 as uuidv4 } from 'uuid';
 import './ApplicationForm.css';
@@ -105,6 +104,7 @@ export default function ApplicationForm({ setShowForm, onAddApplication }) {
                                         value={mode}
                                         checked={workmode.includes(mode)}
                                         onChange={handleWorkmodeChange}
+                                        // required
                                     />
                                     {mode}
                                 </label>
@@ -120,6 +120,7 @@ export default function ApplicationForm({ setShowForm, onAddApplication }) {
                             value={location}
                             onChange={e => setLocation(e.target.value)}
                             placeholder="Enter location"
+                            required
                         />
                     </div>
 
@@ -130,6 +131,7 @@ export default function ApplicationForm({ setShowForm, onAddApplication }) {
                             className="input"
                             value={payment}
                             onChange={e => setPayment(Number(e.target.value))}
+                            required
                         />
                     </div>
 
@@ -145,6 +147,7 @@ export default function ApplicationForm({ setShowForm, onAddApplication }) {
                                         value={item}
                                         checked={status === item}
                                         onChange={e => setStatus(e.target.value)}
+                                        required
                                     />
                                     {item}
                                 </label>
@@ -159,6 +162,7 @@ export default function ApplicationForm({ setShowForm, onAddApplication }) {
                             className="input"
                             value={date}
                             onChange={e => setDate(e.target.value)}
+                            required
                         />
                     </div>
 
